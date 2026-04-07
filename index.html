@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Aartu Jaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root { --soft-pink: #ffafbd; --warm-orange: #ffc3a0; --deep-red: #d00000; }
+body, html { margin: 0; padding: 0; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; background-color: #fff5f5; overflow-x: hidden; }
+section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px; transition: all 1s ease-in-out; }
+.page1 { background: linear-gradient(135deg, var(--soft-pink) 0%, var(--warm-orange) 100%); color: white; }
+.anniversary-note { font-size: 1.4rem; font-style: italic; margin-bottom: 10px; }
+.main-title { font-family: 'Dancing Script', cursive; font-size: 4rem; margin: 0; }
+.teddy-container { position: relative; width: 120px; height: 120px; margin: 30px 0; animation: float 3s ease-in-out infinite; }
+.teddy-head { width: 80px; height: 70px; background: #a67c52; border-radius: 50% 50% 45% 45%; position: relative; margin: 0 auto; }
+.teddy-head::before, .teddy-head::after { content: ''; position: absolute; width: 25px; height: 25px; background: #a67c52; border-radius: 50%; top: -5px; }
+.teddy-head::before { left: -5px; } .teddy-head::after { right: -5px; }
+.heart-icon { position: absolute; font-size: 45px; bottom: -10px; left: 50%; transform: translateX(-50%); animation: beat 1.2s infinite; }
+.link-anim { font-size: 40px; cursor: pointer; margin-top: 20px; animation: pulse 2s infinite; }
+.page2 { background: #fff; color: #444; }
+.big-sorry { font-size: 5rem; font-weight: 900; color: #ff4d4d; margin-bottom: 10px; }
+.message-card { max-width: 550px; padding: 40px; background: #fffafa; border-radius: 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); line-height: 1.8; border: 1px solid #ffe4e1; }
+.highlight { color: var(--deep-red); font-weight: 700; }
+.page3 { background: #ffe4e1; }
+.photo-frame { width: 300px; height: 380px; background: #fff; padding: 15px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); border-bottom: 50px solid white; transform: rotate(-3deg); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes beat { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.2); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); opacity: 0.7; } 100% { transform: scale(1); } }
+.music-toggle { position: fixed; top: 20px; right: 20px; z-index: 1000; background: white; border: none; padding: 12px; border-radius: 50%; box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<button class="music-toggle" onclick="togglePlay()">🎵 Play Music</button>
+
+<section class="page1">
+<p class="anniversary-note">happy 2 month anniversary meri jaan</p>
+<h1 class="main-title"><b>I love you aartu</b></h1>
+<div class="teddy-container">
+<div class="teddy-head"></div>
+<div class="heart-icon">❤️</div>
+</div>
+<div class="link-anim" onclick="goNext()">🔗</div>
+</section>
+
+<section class="page2" id="sorry-page">
+<h2 class="big-sorry">SORRY 🥺</h2>
+<div class="message-card">
+<p>"sorry kittu for all the hurting i will try to improve myself and bring changes"</p>
+<p class="highlight">"i want to be with you forever, you are my need, you are my lifeline, you are my everything"</p>
+<p>"and last but not the least you are very pretty my darling tum jo bologi i will doing that be happy - choro kal ki baate kal ki baat purani 😁"</p>
+<hr style="border: 0.5px solid #eee; margin: 20px 0;">
+<p>Check kar next page langoor k hath mei angoor 👇</p>
+</div>
+</section>
+
+<section class="page3">
+<div class="photo-frame">
+<img src="myphoto.jpg" alt="Aartu and Me">
+</div>
+<h3 style="margin-top: 40px; font-size: 1.5rem;">btw angoor is me 😚</h3>
+</section>
+
+<audio id="loveSong" loop>
+<source src="warm-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function goNext() { document.getElementById('sorry-page').scrollIntoView({ behavior: 'smooth' }); }
+const song = document.getElementById('loveSong');
+function togglePlay() {
+if (song.paused) { song.play(); document.querySelector('.music-toggle').innerText = "⏸️ Pause Music"; }
+else { song.pause(); document.querySelector('.music-toggle').innerText = "🎵 Play Music"; }
+};
+</script>
+</body>
+</html>
